@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* Saari custom styling @layer ke andar, taaki Tailwind classes kaam karein */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    background-color: #0a0a18;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: #9333ea;
+    color: #ffffff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
