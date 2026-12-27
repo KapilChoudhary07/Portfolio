@@ -1,150 +1,9 @@
-// import { useEffect, useState } from "react";
-// import { motion, AnimatePresence } from "framer-motion";
-// import { Menu, X, Code2 } from "lucide-react";
 
-// const navLinks = [
-//   { name: "Home", id: "home" },
-//   { name: "About", id: "about" },
-//   { name: "Skills", id: "skills" },
-//   { name: "Projects", id: "projects" },
-//   { name: "Contact", id: "contact" },
-// ];
-
-// const Navbar = () => {
-//   const [menuOpen, setMenuOpen] = useState(false);
-//   const [active, setActive] = useState("home");
-//   const [scrolled, setScrolled] = useState(false);
-
-//   // Scroll ke hisab se active section
-//   useEffect(() => {
-//     const onScroll = () => {
-//       setScrolled(window.scrollY > 30);
-//       let current = "home";
-//       navLinks.forEach(({ id }) => {
-//         const el = document.getElementById(id);
-//         if (el && el.getBoundingClientRect().top <= 150) current = id;
-//       });
-//       const atBottom =
-//         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5;
-//       setActive(atBottom && window.scrollY > 0 ? "contact" : current);
-//     };
-//     const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
-//     onScroll();
-//     window.addEventListener("scroll", onScroll, { passive: true });
-//     window.addEventListener("keydown", onKey);
-//     return () => {
-//       window.removeEventListener("scroll", onScroll);
-//       window.removeEventListener("keydown", onKey);
-//     };
-//   }, []);
-
-//   const go = (id) => {
-//     setMenuOpen(false);
-//     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-//   };
-
-//   return (
-//     <header
-//       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
-//         scrolled || menuOpen
-//           ? "border-white/10 bg-[#080816]/95 backdrop-blur-xl"
-//           : "border-transparent bg-transparent"
-//       }`}
-//     >
-//       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6">
-//         <button type="button" onClick={() => go("home")} className="flex items-center gap-2">
-//           <Code2 size={26} className="text-purple-400" />
-//           <span className="text-xl font-bold text-white">
-//             Kapil<span className="text-purple-400">.</span>
-//           </span>
-//         </button>
-
-//         <div className="hidden items-center gap-8 md:flex">
-//           {navLinks.map((link) => (
-//             <button
-//               key={link.id}
-//               type="button"
-//               onClick={() => go(link.id)}
-//               aria-current={active === link.id ? "true" : undefined}
-//               className={`relative py-2 text-sm font-medium transition-colors ${
-//                 active === link.id ? "text-white" : "text-gray-400 hover:text-white"
-//               }`}
-//             >
-//               {link.name}
-//               {active === link.id && (
-//                 <motion.span
-//                   layoutId="nav-line"
-//                   className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-purple-500 to-blue-400"
-//                 />
-//               )}
-//             </button>
-//           ))}
-//           <button
-//             type="button"
-//             onClick={() => go("contact")}
-//             className="rounded-lg bg-purple-600 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-purple-500"
-//           >
-//             Hire Me
-//           </button>
-//         </div>
-
-//         <button
-//           type="button"
-//           onClick={() => setMenuOpen((o) => !o)}
-//           aria-label={menuOpen ? "Close menu" : "Open menu"}
-//           aria-expanded={menuOpen}
-//           className="grid h-10 w-10 place-items-center text-white md:hidden"
-//         >
-//           {menuOpen ? <X size={24} /> : <Menu size={24} />}
-//         </button>
-//       </nav>
-
-//       <AnimatePresence>
-//         {menuOpen && (
-//           <motion.div
-//             initial={{ height: 0, opacity: 0 }}
-//             animate={{ height: "auto", opacity: 1 }}
-//             exit={{ height: 0, opacity: 0 }}
-//             className="overflow-hidden border-t border-white/10 md:hidden"
-//           >
-//             <div className="flex flex-col gap-1 px-5 py-4">
-//             {navLinks.map((link, i) => (
-//               <motion.button
-//                 key={link.id}
-//                 type="button"
-//                 initial={{ opacity: 0, x: -20 }}
-//                 animate={{ opacity: 1, x: 0 }}
-//                 transition={{ delay: i * 0.05 }}
-//                 onClick={() => go(link.id)}
-//                 className={`rounded-lg px-4 py-3 text-left ${
-//                   active === link.id ? "bg-purple-600 text-white" : "text-gray-300"
-//                 }`}
-//               >
-//                 {link.name}
-//               </motion.button>
-//             ))}
-//             <button
-//               type="button"
-//               onClick={() => go("contact")}
-//               className="mt-2 rounded-lg bg-purple-600 py-3 font-semibold text-white"
-//             >
-//               Hire Me
-//             </button>
-//             </div>
-//           </motion.div>
-//         )}
-//       </AnimatePresence>
-//     </header>
-//   );
-// };
-
-// export default Navbar;
 
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Code2, ArrowUpRight } from "lucide-react";
-
+import { Menu, X, Code2, ArrowUpRight, Sun, Moon } from "lucide-react";
 const navLinks = [
   { name: "Home", id: "home" },
   { name: "About", id: "about" },
@@ -161,6 +20,14 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
+  const [isLight, setIsLight] = useState(
+  () => localStorage.getItem("portfolio-theme") === "light"
+);
+
+useEffect(() => {
+  document.documentElement.classList.toggle("light", isLight);
+  localStorage.setItem("portfolio-theme", isLight ? "light" : "dark");
+}, [isLight]);
   const headerRef = useRef(null);
 
   // Active section + glass state, measured at most once per frame.
@@ -220,6 +87,9 @@ const Navbar = () => {
     setMenuOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
+  const toggleTheme = () => {
+  setIsLight((prev) => !prev);
+};
 
   const solid = scrolled || menuOpen;
 
@@ -293,6 +163,15 @@ const Navbar = () => {
               Hire Me
               <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
+            <button
+  type="button"
+  onClick={toggleTheme}
+  aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}
+  title={isLight ? "Dark Mode" : "Light Mode"}
+  className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white transition hover:bg-white/10"
+>
+  {isLight ? <Moon size={19} /> : <Sun size={19} />}
+</button>
 
             {/* Mobile menu button */}
             <button

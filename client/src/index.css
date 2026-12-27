@@ -1,6 +1,76 @@
 @import "tailwindcss";
 
-/* Saari custom styling @layer ke andar, taaki Tailwind classes kaam karein */
+/* Site ke colors: yahan badlo to poori site badlegi */
+@theme {
+  --color-violet-200: #e9d5ff;
+  --color-violet-300: #d8b4fe;
+  --color-violet-400: #c084fc;
+  --color-violet-500: #a855f7;
+  --color-violet-600: #9333ea;
+  --color-fuchsia-200: #e9d5ff;
+  --color-fuchsia-300: #d8b4fe;
+  --color-fuchsia-400: #c084fc;
+  --color-fuchsia-500: #a855f7;
+  --color-fuchsia-600: #9333ea;
+  --color-cyan-300: #93c5fd;
+  --color-cyan-400: #60a5fa;
+  --color-cyan-500: #3b82f6;
+  --color-cyan-600: #2563eb;
+  --color-indigo-500: #7c6cf6;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #080816;
+  --text-primary: #ffffff;
+}
+
+/* Light theme: Tailwind ke color variables badal dete hain */
+html.light {
+  color-scheme: light;
+  --bg-primary: #f7f5ff;
+  --text-primary: #111827;
+
+  --color-white: #1e1b4b;
+  --color-gray-100: #111827;
+  --color-gray-200: #1f2937;
+  --color-gray-300: #374151;
+  --color-gray-400: #4b5563;
+  --color-gray-500: #6b7280;
+  --color-purple-200: #6b21a8;
+  --color-purple-300: #7e22ce;
+  --color-emerald-300: #047857;
+  --color-violet-200: #5b21b6;
+  --color-green-400: #15803d;
+  --color-red-400: #b91c1c;
+  --color-violet-300: #6d28d9;
+  --color-cyan-300: #1d4ed8;
+  --color-fuchsia-300: #7e22ce;
+}
+
+/* Fixed dark hex backgrounds ko light karna */
+html.light :is(.bg-\[\#111125\], .bg-\[\#12122a\]) { background-color: #ffffff; }
+html.light .bg-\[\#0e0e22\] { background-color: #f1eefc; }
+html.light :is(.bg-\[\#080816\]\/95, .bg-\[\#111125\]\/95) { background-color: rgb(255 255 255 / 0.95); }
+html.light .from-\[\#2a1650\] { --tw-gradient-from: #ede9fe; }
+html.light .to-\[\#111125\] { --tw-gradient-to: #ffffff; }
+
+/* About ka Education card */
+html.light .from-\[\#26144a\] { --tw-gradient-from: #ede9fe; }
+html.light .via-\[\#151130\] { --tw-gradient-via: #f5f3ff; }
+
+/* Contact form ke input */
+html.light .bg-\[\#080816\] { background-color: #f7f5ff; }
+
+/* Navbar ka glass bar */
+html.light .bg-\[\#080816\]\/75 { background-color: rgb(255 255 255 / 0.8); }
+
+/* Purple buttons par text safed hi rahe */
+html.light :is(.bg-purple-600, .from-purple-600, .from-violet-600, .hover\:bg-purple-600:hover):not(.bg-clip-text) {
+  --color-white: #ffffff;
+  color: #ffffff;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -8,9 +78,10 @@
 
   body {
     min-width: 320px;
-    background-color: #0a0a18;
-    color: #ffffff;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   button:not(:disabled) {
@@ -26,5 +97,27 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Code editor card light mode me bhi dark rahega, isliye text colors wapas chamkile */
+html.light .bg-\[\#0f0f24\] {
+  --color-white: #ffffff;
+  --color-gray-100: #f3f4f6;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-violet-200: #e9d5ff;
+  --color-violet-400: #c084fc;
+  --color-emerald-300: #6ee7b7;
+}
+
+/* Sections ke beech ka gap: kam/zyada karna ho to yahan badlo */
+:is(#about, #skills, #projects, #contact) > section {
+  padding-block: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  :is(#about, #skills, #projects, #contact) > section {
+    padding-block: 3rem;
   }
 }
